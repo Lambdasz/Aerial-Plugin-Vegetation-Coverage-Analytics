@@ -29,6 +29,7 @@ Written in Rust with pure calculation functions and `Result`-based errors. I/O i
   * [Documentation](#documentation)
   * [Sibling Plugins](#sibling-plugins)
   * [Copyright & License](#copyright--license)
+  * [Contributors](#contributors)
 <!-- TOC -->
 <!-- prettier-ignore-end -->
 
@@ -114,3 +115,11 @@ cargo doc --no-deps --document-private-items --open
 Copyright © 2026 Lambdaz.
 
 This plugin is licensed under the GNU General Public License v3.0 or later. See [LICENSE.md](LICENSE.md).
+
+## Contributors
+
+<p>
+  <a href="https://github.com/muhammadzaini213" title="muhammadzaini213"><img src="https://avatars.githubusercontent.com/u/163093916?s=64&v=4" width="48" height="48" alt="muhammadzaini213"></a>
+</p>
+
+Everyone who contributed to this plugin is listed in its [contributors graph](https://github.com/Lambdasz/Aerial-Plugin-Vegetation-Coverage-Analytics/graphs/contributors). Platform-wide credits are in the [organization profile](https://github.com/Lambdasz) and the [platform repository](https://github.com/Lambdasz/Aerial-Analytics-Platform/graphs/contributors).
