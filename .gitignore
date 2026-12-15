@@ -1,6 +1,2 @@
-.venv/
 /target/
 /bin/
-/models/
-/treedet/
-__pycache__/

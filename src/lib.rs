@@ -5,21 +5,21 @@
 //! artifact writing) partitioned into distinct functional modules.
 //!
 //! Key Contracts:
-//! - Default standalone mode (`mask_source = "auto"`): derives mask directly from
-//!   RGB imagery using normalized spectral vegetation indices (ExG, ExR, VARI).
+//! - Default standalone mode (`mask_source = "auto"`): derives mask from
+//!   RGB imagery via Module 4 (`rgb_vegetation`: ExG, ExR, VARI).
 //! - File mode (`mask_source = "file"`): consumes vegetation mask PNG produced
 //!   by Module 4 (Vegetation Detection) via `mask_path`.
-//! - 24 pure unit tests covering indices, GSD resolution, coverage math, ray-casting
-//!   point-in-polygon, zonation, and pipeline boundary handling.
+//! - Automated test suite covering indices, GSD/bounds resolution, coverage math,
+//!   AOI clipping, zonation, plot comparison, and async YAML/GeoJSON pipeline I/O.
 //!
 //! Structure:
 //! - `types`: Domain structs, enums, errors, and constants.
-//! - `indices`: Vegetation index mathematical formulas (ExG, ExR, VARI) and thresholding.
+//! - `indices`: Vegetation index and thresholding wrappers delegating to Module 4 (`rgb_vegetation`).
 //! - `coverage`: Coverage percentage, low/medium/high classification, and area calculations.
-//! - `geo`: Ground sample distance (GSD), GPS coordinates, and bounds resolution.
-//! - `zonation`: NxN grid partitioning and GeoJSON zonation layer generation.
-//! - `plots`: Per-plot raycasting polygon containment, per-plot metrics, and ranking.
-//! - `pipeline`: Impure edges, file I/O, payload parsing, and output writing.
+//! - `geo`: Parameter parsing, GSD selection, and shared bounds resolution via `aap-geo`.
+//! - `zonation`: NxN grid partitioning, AOI polygon clipping, and GeoJSON layer generation.
+//! - `plots`: Per-plot masking, indicators, and ranking.
+//! - `pipeline`: Async I/O edges, payload parsing, and output writing.
 
 pub mod contract_check;
 pub mod coverage;
