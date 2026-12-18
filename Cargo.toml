@@ -15,7 +15,7 @@ path = "src/main.rs"
 
 [dependencies]
 aap-geo = { git = "https://github.com/Lambdasz/Aerial-Analytics-Platform", rev = "bab0a3639db8fb4a85f70500f1a427beea56005b" }
-rgb-vegetation-detection = { git = "https://github.com/Lambdasz/Aerial-Plugin-RGB-Vegetation-Detection", rev = "1305dd73ab54f410b60c1fcd7c3b0a76ebabe452" }
+rgb-vegetation-detection = { git = "https://github.com/Lambdasz/Aerial-Plugin-RGB-Vegetation-Detection", rev = "f160494afa9a088ce2b4e83e39f2da7594343112" }
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 serde_yaml = "0.9"
