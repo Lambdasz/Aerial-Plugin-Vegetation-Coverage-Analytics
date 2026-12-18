@@ -11,10 +11,10 @@ is confined to the file-reading and artifact-writing edges.
 
 ## Install
 
-1. Build and pack the plugin from the repository root: `npm run plugins:build && npm run plugins:pack`.
-2. Open the **Plugin Manager** in the app and install
-   `plugins/dist/vegetation-coverage-analytics-1.2.4-<os>-<arch>.zip`.
-3. Run the health check before the first analysis.
+1. Download the zip for your system from this repository's
+   [Releases](../../releases) page: `vegetation-coverage-analytics-<version>-<os>-<arch>.zip`.
+2. Open the **Plugin Manager** in the app and install the zip.
+3. Run the health check in the Plugin Manager before the first analysis.
 
 ## Files
 
@@ -28,28 +28,29 @@ is confined to the file-reading and artifact-writing edges.
 
 ## Build
 
-```bash
-npm run plugins:build
-```
-
-The script builds every plugin and copies each binary to the path in its `plugin.yaml`
-(`runtime.entrypoint`). To build this crate by hand, run from the repository root:
+The plugin builds from a clean clone of this repository. `aap-geo`, the platform's shared
+geometry, and the RGB Vegetation Detection plugin, whose index and
+threshold functions this plugin reuses, come from the their repositories pinned to one commit each in `Cargo.toml`.
 
 ```bash
-cargo build --release --manifest-path plugins/vegetation_coverage_analytics/Cargo.toml
-mkdir -p plugins/vegetation_coverage_analytics/bin
-cp plugins/vegetation_coverage_analytics/target/release/main plugins/vegetation_coverage_analytics/bin/
+cargo build --release --bin main
+mkdir -p bin
+cp target/release/main bin/main
 ```
+
+On Windows, copy `target/release/main.exe` to `bin/main.exe`. The **Build** workflow
+(`.github/workflows/build.yml`) runs the tests and Clippy on every push, and a `v*` tag that
+matches the `plugin.yaml` version attaches zips for Linux, macOS and Windows to the release.
 
 ## Plugin contract
 
-1. `./plugins/vegetation_coverage_analytics/bin/main --healthcheck` prints a healthy JSON and exits 0.
-2. `./plugins/vegetation_coverage_analytics/bin/main --input <payload.yaml> --output <result.yaml>` runs the analysis, prints a completion line, and writes the YAML result file. On error it writes `status: "failure"` and exits 1.
+1. `./bin/main --healthcheck` prints a healthy JSON and exits 0.
+2. `./bin/main --input <payload.yaml> --output <result.yaml>` runs the analysis, prints a completion line, and writes the YAML result file. On error it writes `status: "failure"` and exits 1.
 
 ## Pipeline
 
 1. **Mask acquisition** — `mask_source = "auto"` (default) computes ExG/ExR/VARI and thresholds it (threshold defaults per index); `mask_source = "file"` reads a Module 4 vegetation mask PNG (`mask_path`), white pixels = vegetation. When `mask_source` is omitted, `"file"` is selected if `mask_path` is provided, otherwise `"auto"`.
-2. **Georeferencing** — GSD comes from the `gsd_m` parameter, else the app's per-image `target.metadata.gsd_m` (computed once by Module 1 at import). Image bounds follow the order every plugin shares (`aap_geo::resolve_photo_bounds` in `crates/aap-geo`): the `image_bounds` parameter, the AOI, the app's `target.metadata.bounds` (Module 1's footprint, skipped when a `gsd_m` parameter changes the scale), else the GPS point plus GSD. Without a GSD the run still reports percentages, with a `warning` status and no area metrics.
+2. **Georeferencing** — GSD comes from the `gsd_m` parameter, else the app's per-image `target.metadata.gsd_m` (computed once by Module 1 at import). Image bounds follow the order every plugin shares (`aap_geo::resolve_photo_bounds` in the main repository's `crates/aap-geo`): the `image_bounds` parameter, the AOI, the app's `target.metadata.bounds` (Module 1's footprint, skipped when a `gsd_m` parameter changes the scale), else the GPS point plus GSD. Without a GSD the run still reports percentages, with a `warning` status and no area metrics.
 3. **Coverage** — counts vegetation pixels over the whole mask, or only inside the AOI.
 4. **Classification** — `low` when coverage is at or below `low_threshold`, `medium` up to `medium_threshold`, otherwise `high`.
 5. **Zonation** — `grid_size × grid_size` cells with integer boundaries (`grid_size = 0` defaults to `1×1` when an AOI is supplied and `4×4` for whole photos), written as a GeoJSON polygon layer with per-cell coverage, ground area (`m²`), and class; when an AOI is supplied, empty cells are omitted and intersecting cells are clipped to the AOI polygon.
@@ -59,7 +60,8 @@ cp plugins/vegetation_coverage_analytics/target/release/main plugins/vegetation_
 ## Tests
 
 ```bash
-cargo test --manifest-path plugins/vegetation_coverage_analytics/Cargo.toml
+cargo test
+cargo clippy --all-targets -- -D warnings
 ```
 
 ## Documentation (Rustdoc)
@@ -67,12 +69,12 @@ cargo test --manifest-path plugins/vegetation_coverage_analytics/Cargo.toml
 Generate and open the Module 5 crate documentation locally:
 
 ```bash
-cargo doc --manifest-path plugins/vegetation_coverage_analytics/Cargo.toml --no-deps --document-private-items --open
+cargo doc --no-deps --document-private-items --open
 ```
 
 - `--no-deps` skips external dependency crates for faster builds.
 - `--document-private-items` includes private helpers, structs, and internal details alongside the public API.
-- Output is written to `plugins/vegetation_coverage_analytics/target/doc/vegetation_coverage/index.html`.
+- Output is written to `target/doc/vegetation_coverage/index.html`.
 
 ## References
 

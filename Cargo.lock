@@ -5,6 +5,7 @@ version = 4
 [[package]]
 name = "aap-geo"
 version = "1.0.0"
+source = "git+https://github.com/Lambdasz/Aerial-Analytics-Platform?rev=bab0a3639db8fb4a85f70500f1a427beea56005b#bab0a3639db8fb4a85f70500f1a427beea56005b"
 dependencies = [
  "serde_json",
 ]
@@ -295,6 +296,7 @@ dependencies = [
 [[package]]
 name = "rgb-vegetation-detection"
 version = "1.3.0"
+source = "git+https://github.com/Lambdasz/Aerial-Plugin-RGB-Vegetation-Detection?rev=1305dd73ab54f410b60c1fcd7c3b0a76ebabe452#1305dd73ab54f410b60c1fcd7c3b0a76ebabe452"
 dependencies = [
  "aap-geo",
  "image",
